@@ -1,0 +1,11 @@
+# Packages for the Streamlit app on Streamlit Community Cloud.
+# To match your local versions, run in the project folder:
+#   .\.venv\Scripts\python.exe -m pip freeze
+# and copy the versions in here (e.g. streamlit==1.52.0).
+streamlit
+pandas
+altair
+pydeck
+python-dateutil
+psycopg[binary]
+keyring

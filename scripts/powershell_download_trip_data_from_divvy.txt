@@ -1,0 +1,17 @@
+You can download them in a browser from Divvy's listing page (https://divvy-tripdata.s3.amazonaws.com/index.html), but nine months by hand is tedious. This PowerShell loop downloads each zip and unzips it into the folder monthly_refresh.py expects:
+
+powershell
+cd C:\Users\dkbar\Documents\DivvyWorkbench
+$ProgressPreference = 'SilentlyContinue'   # makes downloads much faster
+
+foreach ($m in 1..9) {
+    $month  = "2026-{0:D2}" -f $m
+    $yyyymm = "2026{0:D2}" -f $m
+    $dir    = "data\raw\trips\$month"
+    $zip    = "$dir\$yyyymm-divvy-tripdata.zip"
+
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    Invoke-WebRequest "https://divvy-tripdata.s3.amazonaws.com/$yyyymm-divvy-tripdata.zip" -OutFile $zip
+    Expand-Archive $zip -DestinationPath $dir -Force
+    Write-Host "Downloaded $month"
+}

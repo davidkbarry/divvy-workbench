@@ -1,0 +1,8 @@
+# Streamlit settings for the Divvy apps. Save as .streamlit\config.toml in the
+# project folder (the folder you run `streamlit run` from).
+# Needs Streamlit 1.50 or later for the font:url syntax.
+
+[theme]
+# Roboto Condensed (variable, weights 100-900) from Google Fonts, the same face
+# mbtasavant.com uses. Arial Narrow / sans-serif show while it loads or if it can't.
+font = "'Roboto Condensed':https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap, 'Arial Narrow', sans-serif"

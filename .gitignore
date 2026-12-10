@@ -1,0 +1,11 @@
+.venv/
+data/
+logs/
+__pycache__/
+*.pyc
+__MACOSX/
+.streamlit/secrets.toml
+*.docx
+*.pptx
+*.pbix
+~$*
