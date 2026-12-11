@@ -91,6 +91,8 @@ RUSH_HOUR_LABEL = "7–9am or 4–6pm"
 LOGO_PATH = Path(__file__).parent / "assets" / "divvy_savant_logo_underconst.png"
 LOGO_WIDTH = 320
 
+FAVICON_PATH = Path(__file__).parent / "assets" / "divvy_savant_favicon.png"
+
 # Left card: a fixed (not draggable or zoomable) map of the station's
 # location, above the station name.
 LOCATION_MAP_HEIGHT = 200
@@ -1236,8 +1238,9 @@ def render_daily_usage(station_id, end_day, n_days=100):
 # --------------------------------------------------
 
 def main():
-    st.set_page_config(page_title="Station Savant", layout="wide",
-                       initial_sidebar_state="collapsed")
+    st.set_page_config(page_title="Divvy Savant", layout="wide",
+                   initial_sidebar_state="collapsed",
+                   page_icon=str(FAVICON_PATH))
 
     st.html(PAGE_CSS)
     station_id, requested = render_top_bar()
