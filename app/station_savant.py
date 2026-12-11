@@ -172,6 +172,24 @@ PAGE_CSS = """
 </style>
 """
 
+# Footer at the bottom of every page.
+FOOTER_HTML = """
+<style>
+.site-footer {
+    margin-top: 48px; padding-top: 12px;
+    border-top: 1px solid rgba(128, 128, 128, 0.3);
+    text-align: center; font-size: 0.8rem; opacity: 0.65;
+}
+.site-footer a { color: inherit; }
+</style>
+<div class="site-footer">
+  Not an official Divvy or CDOT website. All data from Divvy
+  (<a href="https://divvybikes.com/system-data" target="_blank"
+      rel="noopener">https://divvybikes.com/system-data</a>).
+  Made by David Barry.
+</div>
+"""
+
 # --------------------------------------------------
 # Station search component (Streamlit custom component, v2)
 # --------------------------------------------------
@@ -1288,5 +1306,5 @@ def main():
     st.subheader("Daily usage, last 100 days")
     render_daily_usage(station_id, end_day=data_end)
 
-
 main()
+st.html(FOOTER_HTML)
