@@ -1,13 +1,5 @@
 # Station Status Collector (Neon): loads the station status feed into the
 # Neon database every 15 minutes. Runs scripts/collect_station_status_neon.py.
-#
-# Needs the repository secret NEON_DATABASE_URL
-# (Settings > Secrets and variables > Actions).
-#
-# Times are UTC. Minutes 7/22/37/52 rather than 0/15/30/45: GitHub's
-# scheduled runs are most often delayed at the top of the hour.
-# GitHub turns off schedules in public repos after 60 days with no commits;
-# it emails a warning first, and one click on the Actions tab turns it back on.
 
 name: Station Status Collector (Neon)
 
